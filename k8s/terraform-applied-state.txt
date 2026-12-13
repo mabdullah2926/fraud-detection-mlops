@@ -1,0 +1,4 @@
+Project: Real-Time Fraud Detection System (MLOps)
+Cluster: minikube
+Service: fraud-api-service (NodePort :8000)
+Replicas: 2

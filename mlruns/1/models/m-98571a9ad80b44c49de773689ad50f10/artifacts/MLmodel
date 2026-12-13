@@ -1,0 +1,23 @@
+artifact_path: /home/abdullah/fraud-detection-mlops/mlruns/1/models/m-98571a9ad80b44c49de773689ad50f10/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.pkl
+    predict_fn: predict
+    python_version: 3.12.3
+  sklearn:
+    code: null
+    pickled_model: model.pkl
+    serialization_format: pickle
+    sklearn_version: 1.10.0
+    skops_trusted_types: null
+mlflow_version: 3.18.1
+model_id: m-98571a9ad80b44c49de773689ad50f10
+model_size_bytes: 3391674
+model_uuid: m-98571a9ad80b44c49de773689ad50f10
+prompts: null
+run_id: f635148ea2f340ca96ec0c5a0a2e6b6e
+utc_time_created: '2026-12-13 16:16:54.202829'
