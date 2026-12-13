@@ -1,6 +1,11 @@
 pipeline {
     agent any
 
+    environment {
+        KUBECONFIG = '/home/abdullah/.kube/config'
+        MINIKUBE_HOME = '/home/abdullah/.minikube'
+    }
+
     stages {
         stage('Checkout & Validate') {
             steps {
