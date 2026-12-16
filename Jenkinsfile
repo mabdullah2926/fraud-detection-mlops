@@ -17,6 +17,17 @@ pipeline {
                 sh 'docker build -t fraud-detection-api:v1 .'
             }
         }
+        stage('Test') {
+            steps {
+                sh '''
+                    python3 -m py_compile app.py train.py
+                    docker run --rm -d --name fraud-api-test -p 18000:8000 fraud-detection-api:v1
+                    sleep 3
+                    curl -sf http://localhost:18000/health || curl -sf http://localhost:18000/docs > /dev/null
+                    docker stop fraud-api-test
+                '''
+            }
+        }
         stage('Deploy to Kubernetes') {
             steps {
                 sh '''
