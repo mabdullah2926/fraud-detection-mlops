@@ -1,0 +1,10 @@
+global:
+  scrape_interval: 5s
+
+scrape_configs:
+  - job_name: fraud_detection_api
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["fraud-api-docker-test:8000"]
+        labels:
+          app: fraud_detection_api
