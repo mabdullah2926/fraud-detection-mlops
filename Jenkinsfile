@@ -19,22 +19,31 @@ pipeline {
         }
         stage('Test') {
             steps {
-                sh '''
+                sh """
+                    set -e
+                    trap 'docker rm -f fraud-api-test >/dev/null 2>&1 || true' EXIT
                     python3 -m py_compile app.py train.py
-                    docker run --rm -d --name fraud-api-test -p 18000:8000 fraud-detection-api:v1
-                    sleep 3
-                    curl -sf http://localhost:18000/health || curl -sf http://localhost:18000/docs > /dev/null
-                    docker stop fraud-api-test
-                '''
+                    docker rm -f fraud-api-test >/dev/null 2>&1 || true
+                    docker run -d --name fraud-api-test -p 18000:8000 fraud-detection-api:v1
+                    for i in $(seq 1 15); do
+                        if curl -sf http://localhost:18000/health >/dev/null || curl -sf http://localhost:18000/docs >/dev/null; then
+                            echo "API test passed"
+                            exit 0
+                        fi
+                        sleep 2
+                    done
+                    docker logs fraud-api-test || true
+                    exit 1
+                """
             }
         }
         stage('Deploy to Kubernetes') {
             steps {
-                sh '''
+                sh """
                     minikube image load fraud-detection-api:v1
                     kubectl apply -f k8s/fraud-deployment.yaml
                     kubectl rollout status deployment/fraud-api-deployment --timeout=120s
-                '''
+                """
             }
         }
     }
